@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 08:30| 1 |Squelette liste.html complété (8 trous), 4 équipements saisis, validateur W3C passé | | |
 | 08:50| 2 |Squelette formulaire.html complété, validation native passé | | |
 | 09:07| 3 |Mise en forme Bootstrap de liste.html et formulaire.html : navbar responsive, contenu centré (container), tableau rayé avec survol et pastilles d'état, boutons « Voir », formulaire avec dates côte à côte dès md, pied de page. Aucun CSS personnalisé | | |
-| | 4 | | | |
+| 11:00| 4 |capture de chaque page à 360px,760px et 1280px | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : la navigation se replie en dessous de 768 px : les liens sont alors cachés derrière le bouton de menu. À partir de 768 px, ils s'affichent sur une ligne. C'est la classe `navbar-expand-md`, sur la balise `<nav>`, qui commande ce seuil : `md` correspond à 768 px dans Bootstrap.
 
 ---
 
@@ -66,7 +66,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Prompt envoyé** : « Pour chaque élément suivant :navigation, mise en page, tableau, bouton , formulaire, pied de page; donne-moi les informations utiles de la documentation Bootstrap pour obtenir le résultat attendu.(avec un fichier contenant les resultats attendu en piece jointe) » 
 - **Réponse retenue** (résumé) : les classes à utiliser et leur rôle, avec des extraits de code. 
 - **Réponse rejetée ou modifiée**, avec la raison : aucun
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : test dans les outils de développement à 360 px et autour de 992 px : le menu se replie et le bouton l'ouvre. Survol des boutons « Voir » vérifié.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : test dans les outils de développement à 360 px et autour de 768 px : le menu se replie et le bouton l'ouvre. Survol des boutons « Voir » vérifié.
 - **Apprentissage** (une phrase, avec vos mots) :Bootstrap fonctionne par combinaison de classes : une classe de base, des classes qui la précisent, et un suffixe (`md`, `lg`) qui dit à partir de quelle largeur ça s'applique.
 
 
