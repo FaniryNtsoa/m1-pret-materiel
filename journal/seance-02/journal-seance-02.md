@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 14:50-15:15| 1 | Remplissage des trous des 3 fichiers et exécution de init.php deux fois , verification de l'existence de pret.sqlite| | |
-| | 2 | | | |
+| 16:00-16:20| 2 |Remplissage des trous de la liste.php et ajout des pastilles de couleur et le message au cas où la liste serait vide| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :`<?= ... ?>` est un raccourci pour `<?php echo ...; ?>` : ça sert juste à afficher le résultat d'une expression (ici la version échappée par e()). Le (int) force `$eq['id']` en entier avant de l'insérer dans l'URL, pour que seul un nombre puisse s'afficher.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

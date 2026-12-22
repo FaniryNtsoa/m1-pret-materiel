@@ -1,3 +1,15 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$badges = [
+  'Disponible' => 'text-bg-success',
+  'Prêté' => 'text-bg-warning',
+  'En panne' => 'text-bg-danger',
+];
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -47,32 +59,27 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>VP-001</td>
-            <td>Vidéoprojecteur</td>
-            <td><span class="badge rounded-pill text-bg-success">Disponible</span></td>
-            <td><a href="./detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-          </tr>
-          <tr>
-            <td>OP-001</td>
-            <td>Ordinateur portable</td>
-            <td><span class="badge rounded-pill text-bg-warning">Prêté</span></td>
-            <td><a href="./detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-          </tr>
-          <tr>
-            <td>TB-001</td>
-            <td>Tablette</td>
-            <td><span class="badge rounded-pill text-bg-success">Disponible</span></td>
-            <td><a href="./detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-          </tr>
-          <tr>
-            <td>CM-001</td>
-            <td>Caméra</td>
-            <td><span class="badge rounded-pill text-bg-danger">En panne</span></td>
-            <td><a href="./detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-          </tr>
-
+          <?php
+          if (empty($equipements)) { ?>
+            <tr>
+              <td colspan="4" class="text-center text-body-secondary">
+                Aucun équipement
+              </td>
+            </tr>
+            <?php
+          }
+          ?>
+          <?php foreach ($equipements as $eq): ?>
+            <?php $classe = $badges[$eq['etat']] ?? 'text-bg-secondary'; ?>
+            <tr>
+              <td><?= e($eq['reference']) ?></td>
+              <td><?= e($eq['designation']) ?></td>
+              <td><span class="badge rounded-pill <?= $classe ?>"><?= e($eq['etat']) ?></span></td>
+              <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+            </tr>
+          <?php endforeach; ?>
         </tbody>
+
       </table>
     </div>
   </main>
