@@ -35,9 +35,9 @@ Une ligne par étape, remplie pendant le travail.
 | 08:30| 1 |Squelette liste.html complété (8 trous), 4 équipements saisis, validateur W3C passé | | |
 | 08:50| 2 |Squelette formulaire.html complété, validation native passé | | |
 | 09:07| 3 |Mise en forme Bootstrap de liste.html et formulaire.html : navbar responsive, contenu centré (container), tableau rayé avec survol et pastilles d'état, boutons « Voir », formulaire avec dates côte à côte dès md, pied de page. Aucun CSS personnalisé | | |
-| 11:00| 4 |capture de chaque page à 360px,760px et 1280px | | |
-| | 5 | | | |
-| | 6 | | | |
+| 11:00| 4 |capture de chaque page à 360px,768px et 1280px | | |
+| 11:30| 5 |implémentation de la page detail.html et correction des lien vers les autres pages | | |
+| 12:20| 6 |écriture du code en JS pour le thème sombre et integration aux autres pages | | |
 
 ### Questions posées par le TP
 
@@ -77,16 +77,18 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Le bouton du thème sombre ne réagit pas au clic | `theme.js` était chargé dans le `<head>` : le bouton n'existait pas encore, donc `getElementById` renvoyait `null` | Script déplacé en bas de page, juste avant `</body>` | Charger en fin de page les scripts qui utilisent des éléments HTML |
+| Bouton « Emprunter » mal construit dans `detail.html` | Un lien `<a>` était placé dans un `<button>`, ce qui est interdit en HTML | Un seul `<a>` avec les classes `btn btn-primary` | Utiliser `<a>` pour aller vers une page, `<button>` pour déclencher une action |
+| Historique des prêts mal structuré dans `detail.html` | Le texte était écrit directement dans deux `<ul>`, sans `<li>` | Un seul `<ul>` avec un `<li>` par prêt | Un `<ul>` ne contient que des `<li>` |
 
 ---
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** :ajout d'un interrupteur Bootstrap (`form-switch`) dans la barre de navigation des trois pages. Le fichier `js/theme.js` change l'attribut `data-bs-theme` de la balise `<html>` et mémorise le choix dans `localStorage`, pour le garder d'une page à l'autre. Code JavaScript fourni par l'IA, puis intégré dans mes pages. J'ai d'abord utilisé un bouton, puis je l'ai remplacé par un interrupteur.
+- **Résultat** (captures dans `journal/seance-01/captures/`) :le thème change sur les trois pages, sans CSS personnalisé. Capture:defia.png
+- **Limites constatées** :en thème sombre, la page peut apparaître claire un court instant au chargement, car le script s'exécute en fin de page. Le thème choisi sur l'ordinateur (clair ou sombre) n'est pas pris en compte à la première visite.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
