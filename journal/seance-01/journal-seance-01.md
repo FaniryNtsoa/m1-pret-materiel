@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** |003149 |
 | **Nom et prénom** |RAKOTOBE Faniry Ntsoa Eva |
-| **Date** |21/12/2026 |
+| **Date** |22/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** |https://github.com/FaniryNtsoa/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
@@ -32,9 +32,9 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 16:22| 1 |Squelette liste.html complété (8 trous), 4 équipements saisis, validateur W3C passé | | |
-| | 2 | | | |
-| | 3 | | | |
+| 08:30| 1 |Squelette liste.html complété (8 trous), 4 équipements saisis, validateur W3C passé | | |
+| 08:50| 2 |Squelette formulaire.html complété, validation native passé | | |
+| 09:07| 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -47,7 +47,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse : 
+> Réponse : id est la carte d'identité de l'élément , il sert à repérer l'élément dans la page pour le CSS, JS ou label ; name lui servira à php , c'est l'étiquette de la donnée et sert à envoyer la valeur au serveur quand on soumet le formulaire
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
