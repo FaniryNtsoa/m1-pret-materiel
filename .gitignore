@@ -1,0 +1,30 @@
+# Secrets et configuration locale (ne jamais pousser)
+.env
+.env.*
+!.env.example
+
+
+# CodeIgniter : fichiers générés à l'exécution
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/uploads/*
+writable/debugbar/*
+!writable/**/index.html
+
+# Claude Code (skills et réglages locaux)
+.claude/
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Divers
+*.log
+*.tmp
