@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 08:30| 1 |Squelette liste.html complété (8 trous), 4 équipements saisis, validateur W3C passé | | |
 | 08:50| 2 |Squelette formulaire.html complété, validation native passé | | |
-| 09:07| 3 | | | |
+| 09:07| 3 |Mise en forme Bootstrap de liste.html et formulaire.html : navbar responsive, contenu centré (container), tableau rayé avec survol et pastilles d'état, boutons « Voir », formulaire avec dates côte à côte dès md, pied de page. Aucun CSS personnalisé | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -61,25 +61,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 5min.J'ai consulté la documentation Bootstrap, mais je l'ai trouvée longue et pénible à parcourir pour repérer les classes utiles à chaque élément.
+- **Prompt envoyé** : « Pour chaque élément suivant :navigation, mise en page, tableau, bouton , formulaire, pied de page; donne-moi les informations utiles de la documentation Bootstrap pour obtenir le résultat attendu.(avec un fichier contenant les resultats attendu en piece jointe) » 
+- **Réponse retenue** (résumé) : les classes à utiliser et leur rôle, avec des extraits de code. 
+- **Réponse rejetée ou modifiée**, avec la raison : aucun
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : test dans les outils de développement à 360 px et autour de 992 px : le menu se replie et le bouton l'ouvre. Survol des boutons « Voir » vérifié.
+- **Apprentissage** (une phrase, avec vos mots) :Bootstrap fonctionne par combinaison de classes : une classe de base, des classes qui la précisent, et un suffixe (`md`, `lg`) qui dit à partir de quelle largeur ça s'applique.
 
-### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
