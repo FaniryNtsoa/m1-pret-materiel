@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 14:50-15:15| 1 | Remplissage des trous des 3 fichiers et exécution de init.php deux fois , verification de l'existence de pret.sqlite| | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : Première exécution : le fichier .sqlite n'existe pas, le script le crée puis exécute DROP TABLE IF EXISTS (sans effet) suivi des CREATE TABLE.Deuxième exécution : le fichier existe déjà ; le DROP TABLE IF EXISTS supprime les tables existantes, puis les CREATE TABLE les recréent, la base est donc réinitialisée (les données précédentes sont perdues), et le script se termine sans erreur. PDO::ERRMODE_EXCEPTION : en cas d'erreur SQL, PDO lance une PDOException au lieu de renvoyer un code d'erreur silencieux. Ici, le DROP TABLE IF EXISTS évite l'erreur « table already exists », donc aucune exception à la deuxième exécution ; ce mode reste utile pour détecter les autres erreurs (syntaxe SQL, contraintes…) et arrêter le script immédiatement.On ne versionne pas le `.sqlite`parce que c'est un fichier binaire : Git gère mal les diffs et le dépôt grossit vite. En plus, il contient des données d'exécution locales qu'il ne faut pas mélanger avec le code, et ça peut créer des conflits ou des verrouillages. Du coup, on versionne plutôt le script de création (schema.sql) que la base elle-même.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
