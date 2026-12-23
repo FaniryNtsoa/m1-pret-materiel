@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16:00-16:20| 2 |Remplissage des trous de la liste.php et ajout des pastilles de couleur et le message au cas où la liste serait vide| | |
 | 8:05 - 9:05| 3 | Transformation de formulaire.php : affichage (GET) et traitement (POST) dans la même page, liste des équipements disponibles lue dans la base, présélection par l'URL (`?equipement=3`), validation côté serveur avec affichage des erreurs et conservation des valeurs saisies, enregistrement du prêt et passage à « Prêté » dans une transaction, puis redirection vers liste.php| | |
 | 11:30-11:50| 4 | Transformation de detail.php : lecture de l'équipement par son identifiant dans l'URL (requête préparée), affichage de l'état avec pastille de couleur et de l'historique des prêts du plus récent au plus ancien, erreur 404 si l'identifiant est invalide ou inexistant, bouton « Emprunter » visible seulement si l'équipement est disponible, redirection du formulaire vers detail.php après un prêt | | |
-| | 5 | | | |
+| 12:05-12:24| 5 | Comptage des lignes identiques entre les pages , création de inc/header.php et inc/footer.php avec la partie commune du HTML, titre et lien actif du menu gérés par les variables `$titre` et `$page`, puis utilisation de ces deux fichiers dans liste.php, formulaire.php et detail.php | | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 38 lignes  étaient identiques dans `liste.php`, `formulaire.php` et `detail.php` . Seuls le titre et le lien actif du menu changeaient. `include` et `require` insèrent tous les deux un fichier ; si le fichier est introuvable, `include` affiche un avertissement et la page continue, alors que `require` provoque une erreur fatale et arrête le script. On utilise donc `require` pour un fichier indispensable. Ce qui est fragile : `header.php` dépend de variables (`$titre`, `$page`) que chaque page doit définir avant le `require`, avec exactement le bon nom. Un oubli ou une faute de frappe ne se voit pas dans `header.php`, et comme les fichiers partagent la même portée, un fichier inclus peut écraser une variable de la page sans prévenir. `header.php` a aussi besoin de la fonction `e()`, donc `db.php` doit être chargé avant.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -120,6 +120,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : rien de rejeté.
 - **Vérification effectuée** : aucun
 - **Apprentissage** : le rôle de fetch_assoc
+
+### Échange n° 3
+
+- **Partie / niveau** : partie 5, niveau 2
+- **Essai seul avant le prompt** : aucun
+- **Prompt envoyé** : « Quelle est la différence entre `require` et `include` ? »
+- **Réponse retenue** : les deux insèrent un fichier dans la page. Si le fichier est introuvable, `include` affiche un avertissement et la page continue, alors que `require` provoque une erreur fatale et arrête le script. `require` convient donc aux fichiers indispensables.
+- **Réponse rejetée ou modifiée** : rien de rejeté.
+- **Vérification effectuée** : aucun 
+- **Apprentissage** : différence entre les 2
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
