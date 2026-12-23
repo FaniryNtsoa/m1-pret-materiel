@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 8:05 - 9:05| 3 | Transformation de formulaire.php : affichage (GET) et traitement (POST) dans la même page, liste des équipements disponibles lue dans la base, présélection par l'URL (`?equipement=3`), validation côté serveur avec affichage des erreurs et conservation des valeurs saisies, enregistrement du prêt et passage à « Prêté » dans une transaction, puis redirection vers liste.php| | |
 | 11:30-11:50| 4 | Transformation de detail.php : lecture de l'équipement par son identifiant dans l'URL (requête préparée), affichage de l'état avec pastille de couleur et de l'historique des prêts du plus récent au plus ancien, erreur 404 si l'identifiant est invalide ou inexistant, bouton « Emprunter » visible seulement si l'équipement est disponible, redirection du formulaire vers detail.php après un prêt | | |
 | 12:05-12:24| 5 | Comptage des lignes identiques entre les pages , création de inc/header.php et inc/footer.php avec la partie commune du HTML, titre et lien actif du menu gérés par les variables `$titre` et `$page`, puis utilisation de ces deux fichiers dans liste.php, formulaire.php et detail.php | | |
-| | 6 | | | |
+|13:20-13:47 | 6 | Ajout d'un champ de recherche par désignation dans liste.php (GET), essai d'injection SQL avec une requête concaténée puis correction par une requête préparée ; retrait temporaire de l'échappement dans detail.php, essai XSS avec un nom d'emprunteur contenant un script, puis remise de `e()` | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, ça ne suffit pas. La requête préparée protège la base contre l'injection SQL, mais elle n'empêche pas d'enregistrer un script. Dès qu'on affiche une valeur saisie par un utilisateur, il faut l'échapper, sinon le navigateur l'exécute. Les deux ne sont donc pas interchangeables : l'une protège le SQL, l'autre l'affichage HTML.
 
 ---
 
@@ -80,19 +80,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : `$equipements = $pdo->query("SELECT * FROM equipements WHERE designation = '$q' ORDER BY reference")->fetchAll();`
+- **Recherche normale** (valeur saisie et résultat) : `Caméra` : seule la ligne CA-007 Caméra s'affiche.
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : la requête devient `SELECT * FROM equipements WHERE designation = '' OR '1'='1' ORDER BY reference`. Les 4 équipements s'affichent. L'apostrophe saisie ferme la chaîne, donc la suite est lue comme du SQL, et comme `'1'='1'` est toujours vrai, toutes les lignes sont renvoyées.
+- **Correction appliquée** (copiez la ligne de code) : `$req = $pdo->prepare('SELECT * FROM equipements WHERE designation = ? ORDER BY reference'); $req->execute([$q]);`
+- **Résultat après correction** : la même recherche affiche « Aucun équipement », car la saisie est traitée comme un simple texte. `Caméra` fonctionne toujours.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>` dans `detail.php`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : à l'ouverture de la page de l'équipement, le script s'exécute (fenêtre d'alerte « XSS ») et le nom de l'emprunteur n'apparaît pas dans l'historique.
+- **Explication** : sans échappement, la balise `<script>` lue dans la base est écrite telle quelle dans le HTML. Le navigateur ne peut pas la distinguer du code de la page, donc il l'exécute. Le script étant enregistré en base, il s'exécute chez toute personne qui ouvre la page (XSS stockée) : un attaquant pourrait par exemple voler une session ou modifier la page.
+- **Correction appliquée et résultat** : remise de `<?= e($pret['emprunteur']) ?>`. Le script ne s'exécute plus : `<` devient `&lt;`, et le texte `<script>alert('XSS')</script>` s'affiche simplement comme nom.
 
 ---
 
