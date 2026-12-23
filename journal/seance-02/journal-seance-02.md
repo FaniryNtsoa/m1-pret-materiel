@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | 003149|
 | **Nom et prénom** |RAKOTOBE Faniry Ntsoa Eva |
-| **Date** | 22/12/2026|
+| **Date** | 22/12/2026 - 23/12/2026|
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/FaniryNtsoa/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 14:50-15:15| 1 | Remplissage des trous des 3 fichiers et exécution de init.php deux fois , verification de l'existence de pret.sqlite| | |
 | 16:00-16:20| 2 |Remplissage des trous de la liste.php et ajout des pastilles de couleur et le message au cas où la liste serait vide| | |
-| | 3 | | | |
+| 8:05 - 9:05| 3 | Transformation de formulaire.php : affichage (GET) et traitement (POST) dans la même page, liste des équipements disponibles lue dans la base, présélection par l'URL (`?equipement=3`), validation côté serveur avec affichage des erreurs et conservation des valeurs saisies, enregistrement du prêt et passage à « Prêté » dans une transaction, puis redirection vers liste.php| | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse :  Après actualisation après enregistrement, la page liste s'actualise sans aucune action , le resulat serait pas le même sans redirection , le formulaire pourrait renvoyer la requête si on enregistre 
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide |Le formulaire affiche toutes les erreurs en une fois | Oui |
+| E-mail invalide |le formulaire affiche l'erreur signalant que l'email n'est pas valide | Oui|
+| Retour antérieur à la sortie |Une erreur s'affiche disant 'Le retour prévu ne peut pas précéder la sortie.'  |Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié |Après enregistrement l'état du matériel dans le tableau passe à prêté | Oui|
+| Actualisation (F5) après enregistrement | Vu que apres l'enregistrement on a été redirigé vers la liste, le tableau s'actualise juste|Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |Une erreur disant 'Cet equipement n'est pas disponible's'affiche |Oui |
 
 ---
 
@@ -100,25 +100,16 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
+
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** : aucun
+- **Prompt envoyé** : « Comment présélectionner un élément dans la balise `select` ? »
+- **Réponse retenue** : l'attribut `selected` se place sur l'`<option>` voulue, pas sur le `<select>`.
+- **Réponse rejetée ou modifiée** : rien de rejeté.
+- **Vérification effectuée** : j'ai essayé de lancer le lien avec en paramètre l'id du matériel et il a bien été séléctionné
+- **Apprentissage** : l'attribut selected se place sur l'`<option>` à présélectionner (et non sur le `<select>`), et en PHP on le conditionne à la valeur récupérée
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
