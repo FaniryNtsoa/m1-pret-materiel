@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14:50-15:15| 1 | Remplissage des trous des 3 fichiers et exécution de init.php deux fois , verification de l'existence de pret.sqlite| | |
 | 16:00-16:20| 2 |Remplissage des trous de la liste.php et ajout des pastilles de couleur et le message au cas où la liste serait vide| | |
 | 8:05 - 9:05| 3 | Transformation de formulaire.php : affichage (GET) et traitement (POST) dans la même page, liste des équipements disponibles lue dans la base, présélection par l'URL (`?equipement=3`), validation côté serveur avec affichage des erreurs et conservation des valeurs saisies, enregistrement du prêt et passage à « Prêté » dans une transaction, puis redirection vers liste.php| | |
-| | 4 | | | |
+| 11:30-11:50| 4 | Transformation de detail.php : lecture de l'équipement par son identifiant dans l'URL (requête préparée), affichage de l'état avec pastille de couleur et de l'historique des prêts du plus récent au plus ancien, erreur 404 si l'identifiant est invalide ou inexistant, bouton « Emprunter » visible seulement si l'équipement est disponible, redirection du formulaire vers detail.php après un prêt | | |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -110,6 +110,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : rien de rejeté.
 - **Vérification effectuée** : j'ai essayé de lancer le lien avec en paramètre l'id du matériel et il a bien été séléctionné
 - **Apprentissage** : l'attribut selected se place sur l'`<option>` à présélectionner (et non sur le `<select>`), et en PHP on le conditionne à la valeur récupérée
+
+### Échange n° 2
+
+- **Partie / niveau** : partie 4, niveau 2
+- **Essai seul avant le prompt** : aucun
+- **Prompt envoyé** : « Quel est le rôle de `FETCH_ASSOC` ? »
+- **Réponse retenue** : `PDO::FETCH_ASSOC` renvoie chaque ligne de résultat sous forme de tableau associatif, dont les clés sont les noms des colonnes (`$equipement['reference']`). Sans ce mode, PDO renvoie par défaut chaque valeur en double, par nom et par numéro de colonne.
+- **Réponse rejetée ou modifiée** : rien de rejeté.
+- **Vérification effectuée** : aucun
+- **Apprentissage** : le rôle de fetch_assoc
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
