@@ -2,7 +2,14 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$q = trim($_GET['q'] ?? '');
+if ($q === '') {
+  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+} else {
+  $req = $pdo->prepare('SELECT * FROM equipements WHERE designation = ? ORDER BY reference');
+  $req->execute([$q]);
+  $equipements = $req->fetchAll();
+}
 $badges = [
   'Disponible' => 'text-bg-success',
   'Prêté' => 'text-bg-warning',
@@ -14,6 +21,11 @@ $page = 'liste';
 require __DIR__ . '/inc/header.php';
 ?>
     <h2 class="mb-4">Équipements</h2>
+    <form method="get" action="liste.php" class="d-flex gap-2 mb-3">
+      <input type="search" class="form-control" name="q" value="<?= e($q) ?>"
+        placeholder="Rechercher une désignation" aria-label="Rechercher une désignation">
+      <button type="submit" class="btn btn-primary">Rechercher</button>
+    </form>
     <div class="table-responsive">
       <table class="table table-striped table-hover align-middle">
         <thead>
