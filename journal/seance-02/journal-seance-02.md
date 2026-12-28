@@ -5,10 +5,10 @@
 | **Numéro ETU** | 003149|
 | **Nom et prénom** |RAKOTOBE Faniry Ntsoa Eva |
 | **Date** | 22/12/2026 - 23/12/2026|
-| **Durée réelle** | |
+| **Durée réelle** | 03h07|
 | **Dépôt public** | https://github.com/FaniryNtsoa/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 28/12/26|
 | **Système et version de PHP** |MacOS et php 8.6.1 |
 
 ---
@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11:30-11:50| 4 | Transformation de detail.php : lecture de l'équipement par son identifiant dans l'URL (requête préparée), affichage de l'état avec pastille de couleur et de l'historique des prêts du plus récent au plus ancien, erreur 404 si l'identifiant est invalide ou inexistant, bouton « Emprunter » visible seulement si l'équipement est disponible, redirection du formulaire vers detail.php après un prêt | | |
 | 12:05-12:24| 5 | Comptage des lignes identiques entre les pages , création de inc/header.php et inc/footer.php avec la partie commune du HTML, titre et lien actif du menu gérés par les variables `$titre` et `$page`, puis utilisation de ces deux fichiers dans liste.php, formulaire.php et detail.php | | |
 |13:20-13:47 | 6 | Ajout d'un champ de recherche par désignation dans liste.php (GET), essai d'injection SQL avec une requête concaténée puis correction par une requête préparée ; retrait temporaire de l'échappement dans detail.php, essai XSS avec un nom d'emprunteur contenant un script, puis remise de `e()` | | |
-| | 7 | | | |
+|14:34-14:50 | 7 | Défi D : affichage du nombre d'équipements par état sur index.php, avec une seule requête | | |
 
 ### Questions posées par le TP
 
@@ -131,6 +131,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : aucun 
 - **Apprentissage** : différence entre les 2
 
+### Échange n° 4
+
+- **Partie / niveau** : partie 7, niveau 3
+- **Essai seul avant le prompt** : aucun
+- **Prompt envoyé** : « Je fais le défi D : aide-moi à écrire `index.php` pour afficher le nombre d'équipements par état, avec une seule requête de regroupement. »
+- **Réponse retenue** : le code proposé pour `index.php` : une requête `GROUP BY etat` avec `COUNT(*)`, et `PDO::FETCH_KEY_PAIR` pour obtenir directement un tableau état => nombre. L'affichage reprend le tableau `$badges` que j'avais écrit dans `liste.php`.
+- **Réponse rejetée ou modifiée** : rien de rejeté.
+- **Vérification effectuée** : voir si après un emprunt le tableau de bord change
+- **Apprentissage** : rôle de fetch_key_pair
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -147,10 +157,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : une seule requête, `SELECT etat, COUNT(*) FROM equipements GROUP BY etat`, regroupe les équipements par état et compte chaque groupe. `PDO::FETCH_KEY_PAIR` donne directement un tableau état => nombre, affiché ensuite dans trois cartes Bootstrap avec les mêmes couleurs que dans la liste.
+- **Résultat** (captures dans `journal/seance-02/captures/`) : l'accueil affiche 2 disponibles, 1 prêté et 1 en panne avec les données de départ, et les nombres changent après un prêt. Capture : `defiD.png`.
+- **Limites constatées** : `GROUP BY` ne renvoie pas de ligne pour un état sans équipement, il faut donc afficher 0 par défaut en PHP. Les trois états sont écrits en dur dans la page : un nouvel état ajouté dans la base ne s'afficherait pas.
 
 ---
 
@@ -158,41 +168,41 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET passe les données dans l'URL (visible, limité) et sert par exemple à afficher une page via page.php?id=42, tandis que POST les passe dans le corps de la requête (invisible) et sert à soumettre un formulaire pour créer ou modifier un enregistrement.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> On utilise une requête préparée parce qu'elle sépare le code SQL des données, ce qui évite l'injection SQL et échappe automatiquement les valeurs, contrairement à la concaténation qui mélange données et SQL.
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> htmlspecialchars convertit les caractères spéciaux (<, >, &, ", ') en entités HTML, ce qui évite la faille XSS en empêchant l'exécution de scripts injectés par un utilisateur
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+>  On redirige après un POST réussi pour éviter qu'un rafraîchissement (F5) ne rejoue la soumission et ne crée des doublons .
 
 **5. Différence entre `include` et `require`**
 
-> 
+> include émet un simple warning et continue l'exécution si le fichier manque, alors que require émet une erreur fatale et arrête le script ; on utilise donc require pour les fichiers indispensables et include pour les optionnels.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> 1) Le code est répété : le tableau `$badges` est recopié dans `liste.php`, `detail.php` et `index.php`, donc pour changer une couleur il faut modifier trois fichiers, au risque d'en oublier un.  Puis tout est mélangé : `formulaire.php` contient à la fois les requêtes SQL, la validation et le HTML, donc il est difficile à relire et on peut casser l'enregistrement en modifiant l'affichage. 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : la différence entre la requête préparée, qui protège le SQL, et l'échappement, qui protège l'affichage HTML.
+- **Une notion encore floue** : aucune
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. Le tableau `$badges` est recopié dans `liste.php`, `detail.php` et `index.php`.
+  2. Le SQL, le traitement et le HTML sont mélangés dans le même fichier, surtout dans `formulaire.php`.
+  3. Chaque page recommence la connexion et réécrit ses requêtes sur `equipements`.
+- **Question à poser en début de séance 3** : comment séparer le SQL, le traitement et l'affichage pour ne plus tout avoir dans une seule page ?
 
 ### Niveau perçu après la séance
 
@@ -208,9 +218,9 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [X] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [X] Tag `seance-02` créé et poussé
