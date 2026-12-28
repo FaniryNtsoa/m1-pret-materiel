@@ -33,7 +33,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 14:55-15:15| 1 | Affichage de la requête dans `public/index.php` et visite des quatre adresses, fonction `chemin_courant()` dans `src/helpers.php`, constantes dans `src/config.php`, connexion PDO unique dans `src/db.php` | J'avais laissé la page d'accueil de la séance 2 dans `public/index.php`, avec un chemin vers `db.php` qui n'existait plus | Page d'accueil déplacée dans `templates/accueil.php` et code de l'énoncé remis dans `public/index.php` |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -45,6 +45,12 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
 > Réponse :
+>
+> **Observation des quatre adresses** : l'URI et le chemin changent à chaque fois, et la requête n'est remplie que pour `/equipements/3?q=cam` (`q=cam`). La méthode reste `GET` et c'est toujours `public/index.php` qui répond, même pour `/n-importe-quoi`.
+>
+> **`rtrim`** : avant, `/equipements` et `/equipements/` donnent deux chemins différents, donc le routeur ne reconnaîtrait qu'une des deux adresses. Après, les deux donnent `/equipements` et mènent à la même page. `/` est traité à part, sinon `rtrim` renverrait une chaîne vide.
+>
+> **`public/`** : le navigateur ne peut lire que les fichiers placés dans la racine du serveur. Avec `seance-03/`, on pourrait télécharger `data/pret.sqlite` ou appeler directement les fichiers de `src/`. Avec `public/`, ils restent inaccessibles et toutes les requêtes passent par `index.php`.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -91,13 +97,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 1 (1.2, isoler le chemin demandé) niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : aucun
+- **Prompt envoyé** : « Dans la fonction `chemin_courant()`, que faut-il mettre à la place des pointillés (`___`) et pourquoi ? »
+- **Réponse retenue (résumé)** : le premier trou est `parse_url` : avec `PHP_URL_PATH`, il ne garde que le chemin et retire les paramètres (`/equipements/3?q=cam` donne `/equipements/3`). Le second est `rtrim` : avec `'/'`, il enlève la barre à la fin seulement (`/equipements/` donne `/equipements`), alors que `trim` enlèverait aussi celle du début. `/` est traité à part, sinon il deviendrait une chaîne vide.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune, les deux fonctions ont été reprises telles quelles.
+- **Vérification effectuée (documentation, test, relecture du code)** : lancer le test dans le navigateur pour voir si les fonctions sont correctes 
+- **Apprentissage (une phrase, avec vos mots)** : Le rôle des fonctions parse_url et rtrim
 
 ### Échange n° 2
 
