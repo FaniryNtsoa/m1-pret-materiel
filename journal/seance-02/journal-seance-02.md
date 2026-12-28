@@ -208,11 +208,11 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ☒ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
