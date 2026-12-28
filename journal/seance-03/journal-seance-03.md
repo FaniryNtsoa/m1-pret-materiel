@@ -34,7 +34,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 14:55-15:15| 1 | Affichage de la requête dans `public/index.php` et visite des quatre adresses, fonction `chemin_courant()` dans `src/helpers.php`, constantes dans `src/config.php`, connexion PDO unique dans `src/db.php` | J'avais laissé la page d'accueil de la séance 2 dans `public/index.php`, avec un chemin vers `db.php` qui n'existait plus | Page d'accueil déplacée dans `templates/accueil.php` et code de l'énoncé remis dans `public/index.php` |
-| | 2 | | | |
+|19:43-20:00 | 2 | Motifs complétés dans `src/routes.php`, fonction `repartir()` dans `src/router.php`, actions provisoires dans `src/actions.php`, `public/index.php` réduit aux inclusions et à l'appel du routeur, tests en GET et en POST | Le routeur appelle `erreur()`, mais l'énoncé ne donne pas cette fonction | Fonction ajoutée dans `src/helpers.php` : elle envoie le code HTTP, affiche le message et arrête le script avec `exit`, sinon la 405 serait suivie de la 404 |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -55,6 +55,12 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
 > Réponse :
+>
+> **`...`** : il déplie un tableau en arguments séparés. Pour `/equipements/3`, `$action(...[3])` revient à appeler `action_detail(3)`. Pour une route sans paramètre, le tableau est vide et l'action est appelée sans argument.
+>
+> **404 et 405** : 404 veut dire que l'adresse n'existe pas (`/equipements/abc`), 405 que l'adresse existe mais pas avec cette méthode (`POST /equipements`). On sait donc si l'erreur vient de l'adresse ou de la méthode.
+>
+> **Conversion en entiers** : `preg_match` renvoie toujours du texte (`"3"`). En convertissant dans le routeur, on le fait une seule fois et toutes les actions reçoivent directement un entier, sans avoir à le refaire dans chacune.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -107,13 +113,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 (2.2, le routeur) niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : remplir le code des erreurs.
+- **Prompt envoyé** : « Que faut-il mettre à la place des 2 premiers pointillés dans le fichier `router.php` ? À quoi servent-ils ? Explique la logique de la fonction. »
+- **Réponse retenue (résumé)** : le premier trou est `preg_match` : il compare le chemin au motif de la route, renvoie `1` si ça correspond et range les valeurs capturées dans `$trouve`. Le second est `intval` : appliqué par `array_map`, il convertit chaque paramètre en entier (`"3"` devient `3`). Logique de `repartir()` : elle parcourt les routes, passe à la suivante si le chemin ne correspond pas, puis vérifie la méthode. Si les deux correspondent, elle appelle l'action avec ses paramètres et s'arrête. Sinon, elle renvoie 405 si le chemin existe avec une autre méthode, 404 s'il n'existe pas.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune, les deux fonctions ont été reprises telles quelles.
+- **Vérification effectuée (documentation, test, relecture du code)** : documentation
+- **Apprentissage (une phrase, avec vos mots)** : Le routeur compare l'adresse à chaque route avec `preg_match`, puis appelle la fonction qui correspond en lui donnant l'identifiant trouvé dans l'adresse.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
